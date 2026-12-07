@@ -4,6 +4,19 @@ All notable changes to this workspace will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this workspace adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## Unreleased
+
+### Changed
+
+- **Breaking for delegation proofs.** TX1 now spends a 2-zatoshi synthetic
+  note and pays the voting hotkey 1 zatoshi (was 1 and 0). Ledger's Zcash app
+  hides zero-value outputs from 3.11.1 and refused a TX1 with nothing to
+  review. The value balance stays 1, so `tx1_effects` and the signature digest
+  are unchanged. This needs the `voting-circuits` release with the matching
+  delegation verifying key, and a vote chain built with it; proofs do not
+  verify across the two keys. A setup stored by an earlier release no longer
+  reproduces its hotkey output commitment under this one.
+
 ## v5.4.1
 
 ### Changed
